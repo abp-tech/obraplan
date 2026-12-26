@@ -28,6 +28,7 @@ Todos los recursos usan rutas relativas para funcionar tanto bajo `/obraplan/` c
 - Centro de ayuda abre un correo a info@obraplan.es hasta disponer de una dirección de soporte propia.
 - Sin analítica, rastreadores, cookies de seguimiento ni fuentes externas en tiempo de ejecución.
 - Logos e iconos originales descargados de Figma; Roboto alojada localmente, con licencia en `assets/fonts/OFL.txt`.
+- Favicon SVG original del componente `ERP / Brand logo · Format=Symbol` (Figma `282:49`), servido desde `assets/favicon.svg`.
 
 ## Elementos que siguen pendientes en el diseño
 
