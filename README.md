@@ -24,10 +24,12 @@ Todos los recursos usan rutas relativas para funcionar tanto bajo `/obraplan/` c
 - Diseño adaptable de escritorio (1440), tableta (820) y móvil (390), con comprobación adicional a 320 px.
 - Navegación interna, acordeones de funciones y perfiles, preguntas frecuentes y ventanas informativas.
 - Los formularios validan el correo y preparan una solicitud dirigida a **info@obraplan.es** mediante la aplicación de correo del visitante. El visitante debe confirmar el envío allí. No existe recepción automática ni almacenamiento de solicitudes en esta web estática.
-- El acceso al ERP conserva https://erp.akkobuilding.com/ hasta confirmar su migración.
-- Centro de ayuda abre un correo a info@obraplan.es hasta disponer de una dirección de soporte propia.
+- «Iniciar sesión» abre `/acceso/`: permite continuar al ERP real https://erp.akkobuilding.com/ o preparar una solicitud de invitación a info@obraplan.es. Esta página no recoge contraseñas ni autentica usuarios. El código y el servicio de correo del ERP son necesarios para añadir la opción dentro de su login y automatizar los envíos.
+- Centro de ayuda publicado en `/ayuda/`: portada, nueve categorías, 14 guías con contenido de Figma y 47 temas buscables. Los temas que aún no tienen artículo se identifican y permiten consultar con soporte por correo. Las notas editoriales de Figma no se publican.
+- Búsqueda sin servicios externos, con enlaces directos a artículos, coincidencias sin distinguir tildes, estado sin resultados y recuperación al borrar. Navegación móvil de categorías plegable.
+- Las valoraciones de artículos preparan un correo; no se simula su envío ni su almacenamiento. Las consultas y las invitaciones usan el mismo destino info@obraplan.es.
 - Sin analítica, rastreadores, cookies de seguimiento ni fuentes externas en tiempo de ejecución.
-- Logos e iconos originales descargados de Figma; Roboto alojada localmente, con licencia en `assets/fonts/OFL.txt`.
+- Logos e ilustración originales descargados de Figma; Roboto alojada localmente, con licencia en `assets/fonts/OFL.txt`. Los iconos Material Symbols Rounded del diseño se sirven desde una fuente local de 7 KB con su licencia Apache 2.0.
 - Favicon SVG original del componente `ERP / Brand logo · Format=Symbol` (Figma `282:49`), servido desde `assets/favicon.svg`.
 
 ## Elementos que siguen pendientes en el diseño
@@ -41,3 +43,11 @@ Todos los recursos usan rutas relativas para funcionar tanto bajo `/obraplan/` c
 Desde la raíz, ejecutar `python3 -m http.server 8177` y abrir http://localhost:8177/. El contenido puede editarse directamente en `index.html`, `assets/styles.css` y `assets/app.js`.
 
 Se mantienen los archivos históricos no relacionados que ya existían en el repositorio, incluido Marketplace. La portada nueva no enlaza esos prototipos.
+
+## Centro de ayuda y acceso
+
+Fuentes de diseño: Centro de ayuda `309:2384`, portada `172:24`, plantilla de categoría `173:73`, 14 detalles de artículo y referencia visual de acceso `13:13`.
+
+Se editan los documentos estáticos bajo `ayuda/` y `acceso/`, los estilos `assets/help.css` y `assets/access.css`, y las interacciones `assets/help.js` y `assets/access.js`. El índice buscable es `assets/help-index.json`.
+
+Los directorios locales `reference/` y `evidence/` contienen material de trabajo y no deben publicarse. El generador local `reference/build_help.py` permite regenerar las páginas de ayuda a partir de los contextos inspeccionados; no forma parte del sitio publicado.
