@@ -56,3 +56,12 @@ Fuentes de diseño: Centro de ayuda `309:2384`, portada `172:24`, plantilla de c
 Se editan los documentos estáticos bajo `ayuda/` y `acceso/`, los estilos `assets/help.css` y `assets/access.css`, y las interacciones `assets/help.js` y `assets/access.js`. El índice buscable es `assets/help-index.json`.
 
 Los directorios locales `reference/` y `evidence/` contienen material de trabajo y no deben publicarse. El generador local `reference/build_help.py` permite regenerar las páginas de ayuda a partir de los contextos inspeccionados; no forma parte del sitio publicado.
+
+## Revisión UX del formulario
+
+- Cabecera compacta con marca, vuelta a la web y ayuda. Página clara con introducción breve y formulario prioritario; sin ilustración del plano.
+- Motivo visible mediante tres opciones de radio, accesibles con teclado.
+- Obligatorios: motivo, nombre y correo. Para acceso de prueba, también empresa. Todos los demás datos son opcionales.
+- Los perfiles y detalles del equipo aparecen en «Personalizar la prueba (opcional)». Teléfono y cargo están en un desplegable independiente.
+- Asteriscos coherentes con `required`, instrucciones previas, errores junto al campo y resumen con enlaces y foco. No se piden datos para suscribir a publicidad ni se asignan permisos desde el formulario.
+- El aviso de envío no disponible aparece antes de pedir datos. El envío continúa pendiente de activar la cuenta receptora; el rediseño no lo habilita.
