@@ -30,3 +30,5 @@ body>header{position:sticky;top:0;z-index:100;background:#fff;box-shadow:0 1px 0
   .js .navigation nav a:hover{background:var(--soft)}
   .js .navigation nav a:focus-visible{outline-offset:-3px}
 }
+
+.contact-home-cta{align-self:flex-start;white-space:normal;max-width:100%}

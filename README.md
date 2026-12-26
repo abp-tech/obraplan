@@ -8,7 +8,7 @@ GitHub Pages publica `main` desde la raíz del repositorio. La web no necesita c
 
 URL de GitHub Pages: https://abp-tech.github.io/obraplan/
 
-Todos los recursos usan rutas relativas para funcionar tanto bajo `/obraplan/` como en el dominio personalizado. Se conserva el `CNAME` configurado en el repositorio para `obraplan.es`.
+Todos los recursos locales usan rutas relativas para funcionar tanto bajo `/obraplan/` como en el dominio personalizado. Se conserva el `CNAME` configurado en el repositorio para `obraplan.es`.
 
 ## Cabecera durante el scroll
 
@@ -23,12 +23,15 @@ Todos los recursos usan rutas relativas para funcionar tanto bajo `/obraplan/` c
 
 - Diseño adaptable de escritorio (1440), tableta (820) y móvil (390), con comprobación adicional a 320 px.
 - Navegación interna, acordeones de funciones y perfiles, preguntas frecuentes y ventanas informativas.
-- Los formularios validan el correo y preparan una solicitud dirigida a **info@obraplan.es** mediante la aplicación de correo del visitante. El visitante debe confirmar el envío allí. No existe recepción automática ni almacenamiento de solicitudes en esta web estática.
-- «Iniciar sesión» abre `/acceso/`: permite continuar al ERP real https://erp.akkobuilding.com/ o preparar una solicitud de invitación a info@obraplan.es. Esta página no recoge contraseñas ni autentica usuarios. El código y el servicio de correo del ERP son necesarios para añadir la opción dentro de su login y automatizar los envíos.
-- Centro de ayuda publicado en `/ayuda/`: portada, nueve categorías, 14 guías con contenido de Figma y 47 temas buscables. Los temas que aún no tienen artículo se identifican y permiten consultar con soporte por correo. Las notas editoriales de Figma no se publican.
-- Búsqueda sin servicios externos, con enlaces directos a artículos, coincidencias sin distinguir tildes, estado sin resultados y recuperación al borrar. Navegación móvil de categorías plegable.
-- Las valoraciones de artículos preparan un correo; no se simula su envío ni su almacenamiento. Las consultas y las invitaciones usan el mismo destino info@obraplan.es.
-- Sin analítica, rastreadores, cookies de seguimiento ni fuentes externas en tiempo de ejecución.
+- El formulario público de `/acceso/` distingue información, acceso de prueba y colaboración. Las preguntas sobre participantes, empresa en pruebas, perfiles y administración solo se habilitan para pruebas; la cantidad de usuarios aparece para equipos. Los campos ocultos se excluyen del envío.
+- Se han retirado los enlaces de inicio de sesión y los enlaces directos al ERP de la portada, centro de ayuda y formulario público. El ERP y su autenticación no se modifican.
+- Todos los botones de captación de la portada llevan al mismo formulario. Se han retirado los formularios de demo que abrían el correo del visitante.
+- Receptor configurado: `https://formsubmit.co/info@obraplan.es`, mediante POST HTTPS nativo, con reCAPTCHA activado, honeypot, asunto según motivo y regreso a `/solicitud-recibida/`. Las credenciales y los accesos del ERP no intervienen.
+- **Activación y entrega pendientes de verificar:** las pruebas del receptor desde este entorno agotaron el tiempo de respuesta. No se ha confirmado que el buzón haya recibido la verificación de FormSubmit ni una solicitud. El propietario debe completar la activación del destinatario y comprobar una entrega real antes de considerar operativo el correo automático.
+- La página de confirmación es el destino de vuelta del servicio. No se muestra una confirmación simulada desde JavaScript antes de procesar el formulario.
+- Centro de ayuda publicado en `/ayuda/`: portada, nueve categorías, 14 guías con contenido de Figma y 47 temas buscables. Los temas sin artículo se identifican y permiten consultar con soporte por correo.
+- La búsqueda funciona sin servicios externos y con navegación móvil plegable. Las valoraciones de artículos siguen preparando un correo; no se simula su envío ni su almacenamiento.
+- Sin analítica, rastreadores ni fuentes externas en la web. Al enviar el formulario se continúa al servicio externo de FormSubmit y su comprobación antispam; se informa del proveedor junto al formulario y en Privacidad.
 - Logos e ilustración originales descargados de Figma; Roboto alojada localmente, con licencia en `assets/fonts/OFL.txt`. Los iconos Material Symbols Rounded del diseño se sirven desde una fuente local de 7 KB con su licencia Apache 2.0.
 - Favicon SVG original del componente `ERP / Brand logo · Format=Symbol` (Figma `282:49`), servido desde `assets/favicon.svg`.
 
