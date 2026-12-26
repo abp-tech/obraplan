@@ -6,9 +6,18 @@ Implementación estática del diseño [Web Obra Plan en Figma](https://www.figma
 
 GitHub Pages publica `main` desde la raíz del repositorio. La web no necesita compilación, dependencias de JavaScript ni servicios externos para servir sus archivos. `.nojekyll` permite publicar directamente HTML, CSS, JavaScript, vectores y fuentes.
 
-URL: https://abp-tech.github.io/obraplan/
+URL de GitHub Pages: https://abp-tech.github.io/obraplan/
 
-Todos los recursos usan rutas relativas para funcionar también bajo `/obraplan/`. No se añade un dominio personalizado: el repositorio ya tenía retirado `CNAME`.
+Todos los recursos usan rutas relativas para funcionar tanto bajo `/obraplan/` como en el dominio personalizado. Se conserva el `CNAME` configurado en el repositorio para `obraplan.es`.
+
+## Cabecera durante el scroll
+
+- Las barras de utilidades y navegación permanecen juntas en la parte superior, con fondo opaco y sin saltos del contenido.
+- Escritorio: navegación completa; altura conjunta aproximada de 134 px.
+- Tableta (desde 768 px): navegación completa más compacta; altura aproximada de 106 px.
+- Móvil (hasta 767 px): utilidades visibles y una fila con logo, botón «Demo» y botón «Menú»; altura conjunta de 101 px. El menú se despliega sobre el contenido sin aumentar la altura fija y puede desplazarse en pantallas bajas.
+- El menú se cierra al elegir sección, pulsar Escape, salir del área de navegación o cambiar a tableta/escritorio. Escape devuelve el foco al botón de menú. Sin JavaScript se mantienen los enlaces visibles.
+- El espacio de scroll se ajusta a la altura real de la cabecera para que los destinos de los enlaces queden visibles.
 
 ## Contenido y funcionamiento
 

@@ -11,8 +11,8 @@
   <meta property="og:type" content="website">
   <title>Obra Plan ERP · Cada obra, bajo control</title>
   <link rel="preload" href="./assets/fonts/roboto-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./assets/styles.css">
-  <script src="./assets/app.js" defer></script>
+  <link rel="stylesheet" href="./assets/styles.css?v=sticky-nav-1">
+  <script src="./assets/app.js?v=sticky-nav-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -20,8 +20,9 @@
     <div class="utility"><div class="container utility-inner"><a href="mailto:info@obraplan.es?subject=Ayuda%20con%20Obra%20Plan">Centro de ayuda</a><a class="login" href="https://erp.akkobuilding.com/">Iniciar sesión</a></div></div>
     <div class="container navigation">
       <a class="brand" href="./" aria-label="Obra Plan, inicio"><img class="brand-desktop" src="./assets/brand-logo.svg" width="168" height="37.8708" alt="Obra Plan"><img class="brand-mobile" src="./assets/brand-logo-mobile.svg" width="141.12" height="31.8115" alt="Obra Plan"></a>
-      <nav aria-label="Navegación principal"><a href="#erp">El ERP</a><a href="#funciones">Funciones</a><a href="#para-quien">Para quién</a><a href="#sobre-obraplan">Sobre Obra Plan</a></nav>
-      <a class="button nav-demo" href="#demo">Pedir una demo</a>
+      <nav id="primary-navigation" aria-label="Navegación principal"><a href="#erp">El ERP</a><a href="#funciones">Funciones</a><a href="#para-quien">Para quién</a><a href="#sobre-obraplan">Sobre Obra Plan</a></nav>
+      <a class="button nav-demo" href="#demo" aria-label="Pedir una demo"><span class="demo-label-full">Pedir una demo</span><span class="demo-label-compact" aria-hidden="true">Demo</span></a>
+      <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" hidden>Menú</button>
     </div>
   </header>
   <main id="contenido">
