@@ -26,12 +26,14 @@ Todos los recursos locales usan rutas relativas para funcionar tanto bajo `/obra
 - El formulario público de `/acceso/` distingue información, acceso de prueba y colaboración. Las preguntas sobre participantes, empresa en pruebas, perfiles y administración solo se habilitan para pruebas; la cantidad de usuarios aparece para equipos. Los campos ocultos se excluyen del envío.
 - Se han retirado los enlaces de inicio de sesión y los enlaces directos al ERP de la portada, centro de ayuda y formulario público. El ERP y su autenticación no se modifican.
 - Todos los botones de captación de la portada llevan al mismo formulario. Se han retirado los formularios de demo que abrían el correo del visitante.
-- Receptor configurado: `https://formsubmit.co/info@obraplan.es`, mediante POST HTTPS nativo, con reCAPTCHA activado, honeypot, asunto según motivo y regreso a `/solicitud-recibida/`. Las credenciales y los accesos del ERP no intervienen.
-- **Activación y entrega pendientes de verificar:** las pruebas del receptor desde este entorno agotaron el tiempo de respuesta. No se ha confirmado que el buzón haya recibido la verificación de FormSubmit ni una solicitud. El propietario debe completar la activación del destinatario y comprobar una entrega real antes de considerar operativo el correo automático.
+- El receptor FormSubmit se retiró al devolver un error 522 durante la prueba real en el navegador. No se considera operativo ni se afirma haber entregado correos.
+- Integración de Formspree preparada en `assets/access.js`. Falta crear/reclamar el formulario bajo una cuenta verificada, configurar info@obraplan.es y copiar el endpoint público al `action` del formulario. No se ha contratado ningún servicio de pago.
+- El botón de envío permanece deshabilitado mientras no haya un endpoint válido. El formulario no transmite datos a un receptor inexistente ni a la propia web estática. Se ofrece el correo de contacto durante la activación.
+- Tras configurar el endpoint, el envío usa `fetch` con FormData y comprobación de aceptación del servidor, mantiene los datos ante errores y evita envíos simultáneos. Antes de habilitarlo hay que actualizar el aviso de disponibilidad y Privacidad con los datos del proveedor y comprobar una entrega real.
 - La página de confirmación es el destino de vuelta del servicio. No se muestra una confirmación simulada desde JavaScript antes de procesar el formulario.
 - Centro de ayuda publicado en `/ayuda/`: portada, nueve categorías, 14 guías con contenido de Figma y 47 temas buscables. Los temas sin artículo se identifican y permiten consultar con soporte por correo.
 - La búsqueda funciona sin servicios externos y con navegación móvil plegable. Las valoraciones de artículos siguen preparando un correo; no se simula su envío ni su almacenamiento.
-- Sin analítica, rastreadores ni fuentes externas en la web. Al enviar el formulario se continúa al servicio externo de FormSubmit y su comprobación antispam; se informa del proveedor junto al formulario y en Privacidad.
+- Sin analítica, rastreadores ni fuentes externas en la web. El envío del formulario está pendiente de activación y no carga proveedores externos mientras está deshabilitado.
 - Logos e ilustración originales descargados de Figma; Roboto alojada localmente, con licencia en `assets/fonts/OFL.txt`. Los iconos Material Symbols Rounded del diseño se sirven desde una fuente local de 7 KB con su licencia Apache 2.0.
 - Favicon SVG original del componente `ERP / Brand logo · Format=Symbol` (Figma `282:49`), servido desde `assets/favicon.svg`.
 

@@ -29,33 +29,41 @@ if (form) {
   else if (preset === 'colaboracion') reason.value = 'Colaborar en su desarrollo';
   else if (preset === 'informacion') reason.value = 'Conocer Obra Plan';
   update();
+  const endpoint = form.getAttribute('action');
+  const configured = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint || '');
   const resetSending = () => {
-    button.disabled = false;
+    button.disabled = !configured;
     button.textContent = 'Enviar solicitud';
     form.removeAttribute('aria-busy');
     status.hidden = true;
   };
   window.addEventListener('pageshow', () => { resetSending(); update(); });
+  resetSending();
   form.addEventListener('input', (event) => event.target.setCustomValidity?.(''));
-  form.addEventListener('submit', (event) => {
-    if (form.getAttribute('aria-busy') === 'true') { event.preventDefault(); return; }
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!configured || form.getAttribute('aria-busy') === 'true') return;
     for (const field of [form.elements.nombre, company, form.elements.cargo]) {
       if (field.required && !field.value.trim()) field.setCustomValidity('Completa este campo.');
     }
-    if (!form.reportValidity()) { event.preventDefault(); return; }
-    if (form.elements._honey.value) { event.preventDefault(); return; }
+    if (!form.reportValidity() || form.elements._gotcha.value) return;
     button.disabled = true;
     button.textContent = 'Enviando…';
     form.setAttribute('aria-busy', 'true');
-    status.textContent = 'Continuarás a la comprobación antispam. Después del envío volverás a Obra Plan.';
+    status.textContent = 'Estamos enviando tu solicitud…';
     status.hidden = false;
-    // The provider handles the HTTPS POST and redirects after processing it.
-    setTimeout(() => {
-      if (document.visibilityState === 'visible' && form.getAttribute('aria-busy') === 'true') {
-        resetSending();
-        status.textContent = 'Si no has podido completar el envío, vuelve a intentarlo. Tus datos siguen en el formulario. También puedes escribir a info@obraplan.es.';
-        status.hidden = false;
-      }
-    }, 30000);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
+    try {
+      const response = await fetch(endpoint, {method: 'POST', body: new FormData(form), headers: {Accept: 'application/json'}, signal: controller.signal});
+      const result = await response.json();
+      if (!response.ok || result.ok !== true) throw new Error('Submission was not accepted');
+      window.location.assign('../solicitud-recibida/');
+    } catch {
+      button.disabled = false;
+      button.textContent = 'Reintentar envío';
+      form.removeAttribute('aria-busy');
+      status.textContent = 'No hemos podido confirmar el envío. Tus datos siguen aquí para que puedas reintentarlo. También puedes contactar con info@obraplan.es.';
+    } finally { clearTimeout(timeout); }
   });
 }
