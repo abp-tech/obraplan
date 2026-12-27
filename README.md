@@ -64,3 +64,14 @@ Los directorios locales `reference/` y `evidence/` contienen material de trabajo
 - Los perfiles y detalles del equipo aparecen en «Personalizar la prueba (opcional)». Teléfono y cargo están en un desplegable independiente.
 - Asteriscos coherentes con `required`, instrucciones previas, errores junto al campo y resumen con enlaces y foco. No se piden datos para suscribir a publicidad ni se asignan permisos desde el formulario.
 - El botón de envío está activo con el endpoint configurado; los errores conservan los datos para reintentar.
+
+## SEO y protección del navegador
+
+- Sitemap con las 26 URL canónicas de contenido y contacto; robots.txt enlaza el mapa. Agradecimiento, 404 y Marketplace quedan fuera del mapa. Marketplace conserva su contenido y lleva noindex,follow.
+- Canonical, Open Graph, tarjetas sociales y JSON-LD WebSite/WebPage/BreadcrumbList. Imagen social local PNG de 1200×630 basada en la marca existente; no altera las pantallas.
+- CSP mediante meta, con recursos propios y conexiones al endpoint concreto de Formspree; JSON-LD autorizado con hash. Política de referencias strict-origin-when-cross-origin compatible con el filtro de dominio de Formspree.
+- La política se aplica a la web actual y 404; el Marketplace histórico conserva su implementación y solo recibe noindex. No se simulan cabeceras HSTS, X-Content-Type-Options, Permissions-Policy o frame-ancestors mediante etiquetas meta.
+- Formspree: filtro antispam activo, correo/nombre/motivo obligatorios en servidor y proyecto restringido a obraplan.es. La restricción usa Referer; no equivale a autenticar al visitante.
+- CAPTCHA v2 checkbox pendiente de claves propias: añadir site key pública en la web y secret key solo en Formspree, nunca en el repositorio. Antes de activarlo, adaptar CSP a los recursos necesarios, informar de su uso y probarlo; no activar el CAPTCHA intermedio incompatible con AJAX.
+- Tras regenerar ayuda, ejecutar `python3 reference/harden_public.py` desde este directorio. Mantener el generador y las evidencias fuera de la publicación.
+- Search Console requiere verificación de propiedad; no se ha inventado un token ni añadido analítica. Los datos legales y la política completa siguen pendientes del titular.
