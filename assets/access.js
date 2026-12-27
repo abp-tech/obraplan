@@ -13,12 +13,77 @@ if (form) {
   const summary = document.getElementById('contact-errors');
   const endpoint = form.getAttribute('action');
   const configured = /^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint || '');
+  const captchaContainer = document.getElementById('contact-captcha');
+  const captchaHint = document.getElementById('captcha-hint');
+  const captchaError = document.getElementById('captcha-error');
+  const captchaRetry = document.getElementById('captcha-retry');
+  let captchaWidget;
+  let captchaReady = false;
+  let captchaLoadTimer;
+  const showCaptchaError = (message) => {
+    captchaError.textContent = message;
+    captchaError.hidden = !message;
+    if (message) captchaContainer.setAttribute('aria-invalid', 'true');
+    else captchaContainer.removeAttribute('aria-invalid');
+  };
+  const captchaResponse = () => {
+    try { return captchaReady && window.grecaptcha ? window.grecaptcha.getResponse(captchaWidget) : ''; }
+    catch { return ''; }
+  };
+  const resetCaptcha = () => {
+    if (captchaReady && window.grecaptcha) window.grecaptcha.reset(captchaWidget);
+  };
+  const captchaUnavailable = () => {
+    clearTimeout(captchaLoadTimer);
+    captchaHint.textContent = 'La comprobación de seguridad no está disponible.';
+    showCaptchaError('Reintenta cargarla. Si el problema continúa, puedes escribir a info@obraplan.es.');
+    captchaRetry.hidden = false;
+  };
+  window.obraPlanCaptchaLoaded = () => {
+    clearTimeout(captchaLoadTimer);
+    if (captchaReady) return;
+    try {
+      captchaWidget = window.grecaptcha.render(captchaContainer, {
+        sitekey: captchaContainer.dataset.sitekey,
+        theme: 'light',
+        size: captchaContainer.clientWidth < 304 ? 'compact' : 'normal',
+        callback: () => { showCaptchaError(''); captchaHint.textContent = 'Comprobación completada.'; summary.querySelector('a[href="#contact-captcha"]')?.closest('li')?.remove(); if (!summary.querySelector('li')) summary.hidden = true; },
+        'expired-callback': () => { captchaHint.textContent = 'La comprobación ha caducado.'; showCaptchaError('Marca de nuevo la casilla «No soy un robot».'); },
+        'error-callback': () => { captchaHint.textContent = 'No se ha podido completar la comprobación.'; showCaptchaError('Revisa tu conexión y vuelve a marcar la casilla.'); captchaRetry.hidden = false; }
+      });
+      captchaReady = true;
+      captchaHint.textContent = 'Marca la casilla «No soy un robot» antes de enviar.';
+      captchaRetry.hidden = true;
+      showCaptchaError('');
+    } catch { captchaUnavailable(); }
+  };
+  const loadCaptcha = () => {
+    captchaRetry.hidden = true;
+    showCaptchaError('');
+    captchaHint.textContent = 'Cargando comprobación de seguridad…';
+    if (window.grecaptcha?.render && !captchaReady) { window.obraPlanCaptchaLoaded(); return; }
+    document.getElementById('obraplan-recaptcha-api')?.remove();
+    const script = document.createElement('script');
+    script.id = 'obraplan-recaptcha-api';
+    script.src = 'https://www.recaptcha.net/recaptcha/api.js?onload=obraPlanCaptchaLoaded&render=explicit&hl=es';
+    script.async = true;
+    script.onerror = captchaUnavailable;
+    captchaLoadTimer = setTimeout(captchaUnavailable, 20000);
+    document.head.append(script);
+  };
+  captchaRetry.addEventListener('click', () => {
+    if (captchaReady) { resetCaptcha(); captchaRetry.hidden = true; showCaptchaError(''); }
+    else loadCaptcha();
+  });
+  // Load Google only when the visitor starts interacting with this form.
+  form.addEventListener('focusin', loadCaptcha, {once: true});
   const currentReason = () => form.elements.motivo.value;
   const fields = [
     {element: reasons[0], target: reasonGroup, error: 'reason-error', label: 'Selecciona qué te gustaría hacer.', missing: () => !currentReason()},
     {element: form.elements.nombre, error: 'name-error', label: 'Escribe tu nombre y apellidos.'},
     {element: form.elements.email, error: 'email-error', label: 'Escribe tu correo electrónico.'},
-    {element: company, error: 'company-error', label: 'Escribe la empresa para la que solicitas la prueba.'}
+    {element: company, error: 'company-error', label: 'Escribe la empresa para la que solicitas la prueba.'},
+    {element: captchaContainer, error: 'captcha-error', label: 'Completa la casilla «No soy un robot».', missing: () => !captchaResponse()}
   ];
   const setError = (field, message) => {
     const target = field.target || field.element;
@@ -69,8 +134,8 @@ if (form) {
     document.getElementById('delivery-notice').hidden = configured;
   };
   resetSending();
-  window.addEventListener('pageshow', () => { resetSending(); update(); });
-  fields.slice(1).forEach((field) => {
+  window.addEventListener('pageshow', (event) => { resetSending(); update(); if (event.persisted) resetCaptcha(); });
+  fields.slice(1, 4).forEach((field) => {
     field.element.addEventListener('blur', () => { if (field.element.value || field.element.hasAttribute('aria-invalid')) validate(field); });
     field.element.addEventListener('input', () => { if (field.element.hasAttribute('aria-invalid')) validate(field); });
   });
@@ -92,15 +157,19 @@ if (form) {
     if (form.elements._gotcha.value) return;
     button.disabled = true; button.textContent = 'Enviando…'; form.setAttribute('aria-busy', 'true');
     status.textContent = 'Estamos enviando tu solicitud…'; status.hidden = false;
+    const payload = new FormData(form);
+    payload.set('g-recaptcha-response', captchaResponse());
     const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), 20000);
     try {
-      const response = await fetch(endpoint, {method: 'POST', body: new FormData(form), headers: {Accept: 'application/json'}, signal: controller.signal});
+      const response = await fetch(endpoint, {method: 'POST', body: payload, headers: {Accept: 'application/json'}, signal: controller.signal});
       const result = await response.json();
       if (!response.ok || result.ok !== true) throw new Error('Submission was not accepted');
       window.location.assign('../solicitud-recibida/');
     } catch {
+      resetCaptcha();
+      showCaptchaError('Vuelve a completar la comprobación de seguridad antes de reintentar el envío.');
       button.disabled = false; button.textContent = 'Reintentar envío'; form.removeAttribute('aria-busy');
-      status.textContent = 'No hemos podido confirmar el envío. Tus datos siguen aquí para que puedas reintentarlo. También puedes contactar con info@obraplan.es.';
+      status.textContent = 'No hemos podido confirmar el envío. Tus datos siguen aquí. Completa de nuevo la casilla y reintenta; también puedes contactar con info@obraplan.es.';
     } finally { clearTimeout(timeout); }
   });
 }

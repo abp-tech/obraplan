@@ -32,7 +32,7 @@ Todos los recursos locales usan rutas relativas para funcionar tanto bajo `/obra
 - Envío mediante `fetch` con FormData y comprobación de aceptación del servidor. Se mantienen los datos ante errores y se evitan envíos simultáneos. La página de confirmación solo se muestra después de que Formspree acepte la solicitud.
 - Centro de ayuda publicado en `/ayuda/`: portada, nueve categorías, 14 guías con contenido de Figma y 47 temas buscables. Los temas sin artículo se identifican y permiten consultar con soporte por correo.
 - La búsqueda funciona sin servicios externos y con navegación móvil plegable. Las valoraciones de artículos siguen preparando un correo; no se simula su envío ni su almacenamiento.
-- Sin analítica, rastreadores ni fuentes externas en la web. El formulario transmite los datos a Formspree únicamente al enviarlo; Privacidad informa de este tratamiento.
+- Sin analítica de visitantes, publicidad ni fuentes externas. El formulario carga reCAPTCHA de Google al empezar a interactuar; utiliza recaptcha.net para reducir la exposición a otras cookies de Google. Al enviar se transmiten los datos y el token a Formspree. Privacidad informa de ambos proveedores.
 - Logos e ilustración originales descargados de Figma; Roboto alojada localmente, con licencia en `assets/fonts/OFL.txt`. Los iconos Material Symbols Rounded del diseño se sirven desde una fuente local de 7 KB con su licencia Apache 2.0.
 - Favicon SVG original del componente `ERP / Brand logo · Format=Symbol` (Figma `282:49`), servido desde `assets/favicon.svg`.
 
@@ -75,3 +75,11 @@ Los directorios locales `reference/` y `evidence/` contienen material de trabajo
 - CAPTCHA v2 checkbox pendiente de claves propias: añadir site key pública en la web y secret key solo en Formspree, nunca en el repositorio. Antes de activarlo, adaptar CSP a los recursos necesarios, informar de su uso y probarlo; no activar el CAPTCHA intermedio incompatible con AJAX.
 - Tras regenerar ayuda, ejecutar `python3 reference/harden_public.py` desde este directorio. Mantener el generador y las evidencias fuera de la publicación.
 - Search Console requiere verificación de propiedad; no se ha inventado un token ni añadido analítica. Los datos legales y la política completa siguen pendientes del titular.
+
+## reCAPTCHA v2 de casilla
+
+- Clave pública de producción en `acceso/index.html`, registrada para obraplan.es. No se guarda ninguna clave secreta en la web ni en el repositorio.
+- API de Google desde recaptcha.net, solo en contacto y al empezar a interactuar. CSP permite únicamente las rutas de reCAPTCHA necesarias y gstatic; las demás páginas mantienen su política local.
+- La casilla es obligatoria antes del POST. El token g-recaptcha-response se envía en FormData; caducidad, carga fallida y errores de envío permiten repetir la comprobación conservando los datos. El widget usa formato compacto si el espacio disponible es inferior a 304px.
+- Activación del servidor pendiente de que el titular pegue la clave secreta en Formspree → Settings → CAPTCHA → Custom reCAPTCHA y guarde. Hasta confirmar ese paso no se considera cerrada la protección.
+- Prueba final pendiente: completar personalmente la casilla de producción, enviar una solicitud y verificar FORM-OBRA PLAN. No se ha simulado una validación de Google o del servidor.
